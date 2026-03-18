@@ -151,4 +151,4 @@ Want to see what a filled vault looks like? Check out [chronicle](https://github
 
 ## License
 
-MIT — do whatever you want with it.``
+MIT — do whatever you want with it.
