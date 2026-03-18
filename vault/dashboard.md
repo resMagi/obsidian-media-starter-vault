@@ -10,7 +10,7 @@ cssclasses:
 - [[#📋 Watchlist|📋 Watchlist]]
 - [[#⭐ Top Rated|⭐ Top Rated]]
 
-## 📋 Watchlist
+## 📋 lists
 
 ```dataviewjs
 // ── Wrapper ───────────────────────────────────────────────────────
