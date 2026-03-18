@@ -16,6 +16,8 @@ I've tried tracking my media consumption in different ways — OneNote, Letterbo
 Since I already live in Obsidian, building a media tracker there was the natural next step. When I went looking for a ready-made starter vault I only found tutorials — so after building my own, I decided to share it.
 This vault gives you full control over how you track, review and reflect on the media you consume.
 
+[Example Vault](https://github.com/resMagi/obsidian-media-vault)
+
 ---
 
 ## Features
@@ -59,7 +61,7 @@ To pull in future improvements:
 git pull upstream main
 ```
 
-> ⚠️ If you plan to make your repo public or forke it, make sure to add `vault/.obsidian/plugins/obsidian-media-db-plugin/data.json` to your `.gitignore` to avoid pushing your API key. For reference check out my [personal media vault](https://github.com/resMagi/obsidian-media-vault).
+> ⚠️ If you plan to make your repo public or fork it, make sure to add `vault/.obsidian/plugins/obsidian-media-db-plugin/data.json` to your `.gitignore` to avoid pushing your API key. For reference check out my [personal media vault](https://github.com/resMagi/obsidian-media-vault).
 
 > 💡 **Optional:** If you want to protect your personal files from being 
 > overwritten when pulling upstream updates, add a `.gitattributes` file 

@@ -10,7 +10,6 @@ cssclasses:
 - [[#📋 Watchlist|📋 Watchlist]]
 - [[#⭐ Top Rated|⭐ Top Rated]]
 
-
 ## 📋 Watchlist
 
 ```dataviewjs
@@ -41,9 +40,10 @@ for (const s of [
 
 // ── Shared helpers ────────────────────────────────────────────────
 function renderCard(container, p, emoji, ratingProp = "onlineRating", ratingIcon = "★") {
-  const card = container.createEl("a", {
-    cls: "media-card-row",
-    attr: { "data-href": p.file.path, href: p.file.path }
+  const card = container.createEl("div", { cls: "media-card-row" })
+  card.style.cursor = "pointer"
+  card.addEventListener("click", () => {
+    app.workspace.openLinkText(p.file.path, p.file.path)
   })
   if (p.image) {
     card.createEl("img", {
@@ -161,9 +161,10 @@ const books  = dv.pages('"Media DB/books"')
 
 // ── Shared helpers ────────────────────────────────────────────────
 function renderCard(container, p, emoji, ratingProp = "personalRating", ratingIcon = "⭐") {
-  const card = container.createEl("a", {
-    cls: "media-card-row",
-    attr: { "data-href": p.file.path, href: p.file.path }
+  const card = container.createEl("div", { cls: "media-card-row" })
+  card.style.cursor = "pointer"
+  card.addEventListener("click", () => {
+    app.workspace.openLinkText(p.file.path, p.file.path)
   })
   if (p.image) {
     card.createEl("img", {
