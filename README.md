@@ -12,7 +12,7 @@
 
 ## Why this vault?
 
-I've tried tracking my media consumption in different ways — OneNote, Letterboxd, Goodreads. They all work, but none of them gave me the flexibility I wanted. I couldn't add my own notes or structure things my way. 
+I've tried tracking my media consumption in different ways — OneNote, Letterboxd, Goodreads. They all work, but none of them gave me the flexibility I wanted. I couldn't add my own notes or structure things my way.
 Since I already live in Obsidian, building a media tracker there was the natural next step. When I went looking for a ready-made starter vault I only found tutorials — so after building my own, I decided to share it.
 This vault gives you full control over how you track, review and reflect on the media you consume.
 
@@ -22,12 +22,14 @@ This vault gives you full control over how you track, review and reflect on the 
 
 ## Features
 
-- 📥 **One-click media import** via the Media DB plugin — search for a title and it lands in your vault automatically with metadata, poster image and more
-- 📋 **Watchlist & read list** — watch, read and history lists displayed via Obsidian Bases
-- 📺 **Movies, series and books supported** out of the box
-- ✅ **Automatic watched tracking** — mark an item as watched or add a personal rating and it moves to your history automatically
-- 🎨 **Custom dashboard** — built with DataviewJS and CSS snippets, showing your watchlist and top rated media at a glance
-- ⭐ **Top Rated section** — overview of your highest rated media by personal rating and unwatched media by online rating
+- 📥 **One-click media import** via the Media DB plugin — search for a title and it lands in your vault with metadata, poster and more. Movies and series come from **TMDB** (the database Jellyfin, Letterboxd and many others use), books from Open Library.
+- 🗂️ **Seasons** — import single seasons of a series as their own notes (TMDB).
+- 📋 **Watch list, read list and history** — displayed via Obsidian Bases
+- ✅ **Automatic watched tracking** — mark an item as watched or give it a personal rating and it moves to your history automatically
+- 🎨 **Custom dashboard** — your watchlist per genre, top rated media and stats at a glance
+- 🔗 **Links on every note** — TMDB, IMDb and Letterboxd (movies), Open Library and Goodreads (books)
+- 🍿 **Letterboxd import** — bring your watched history and ratings over from a Letterboxd export
+- ⬆️ **Update notifications** — the dashboard tells you when a new release is out; one command updates the starter files without touching your notes
 
 ---
 
@@ -35,51 +37,36 @@ This vault gives you full control over how you track, review and reflect on the 
 
 | Plugin | Purpose |
 |--------|---------|
-| [Media DB](https://github.com/mProjectsCode/obsidian-media-db-plugin) | Fetch media metadata from external APIs |
-| [Dataview](https://github.com/blacksmithgu/obsidian-dataview) | Power the dashboard queries |
-| [Templater](https://github.com/SilverRainZ/obsidian-templater) | Auto-apply templates on file creation |
+| [Media DB](https://github.com/mProjectsCode/obsidian-media-db-plugin) | Fetch media metadata from TMDB, Open Library and other APIs |
+| [Dataview](https://github.com/blacksmithgu/obsidian-dataview) | Power the dashboard and the note headers |
+| [Templater](https://github.com/SilentVoid13/Templater) | Apply the note templates on import |
+| [Table of Contents](https://github.com/hipstersmoothie/obsidian-plugin-toc) | Table of contents for longer notes |
+
+All plugins are included in the vault. Requires **Obsidian 1.13 or newer** (Media DB 0.10).
 
 ---
 
 ## Setup
 
-### 1. Clone this repo
+### 1. Get the vault
 
-Create a new empty repo on GitHub (e.g. `my-media-vault`), then:
+**Option A — download:** grab the `Source code (zip)` of the [latest release](https://github.com/resMagi/obsidian-media-starter-vault/releases/latest) and unzip it.
+
+**Option B — your own git repo** (recommended if you want version history). Create a new empty (private) repo, then:
 ```bash
 git clone https://github.com/resMagi/obsidian-media-starter-vault.git my-media-vault
 cd my-media-vault
-git remote rename origin upstream
-git remote add origin https://github.com/YOUR_USERNAME/my-media-vault.git
+git remote set-url origin https://github.com/YOUR_USERNAME/my-media-vault.git
 git push -u origin main
 ```
 
-This gives you your own repo to push to, while keeping the starter as upstream for future updates.
-
-To pull in future improvements:
-```bash
-git pull upstream main
-```
-
-> ⚠️ If you plan to make your repo public or fork it, make sure to add `vault/.obsidian/plugins/obsidian-media-db-plugin/data.json` to your `.gitignore` to avoid pushing your API key. For reference check out my [personal media vault](https://github.com/resMagi/obsidian-media-vault).
-
-> 💡 **Optional:** If you want to protect your personal files from being 
-> overwritten when pulling upstream updates, add a `.gitattributes` file 
-> to your repo root:
-> ```
-> README.md merge=ours
-> LICENSE merge=ours
-> vault/ merge=ours
-> ```
 ### 2. Open as vault in Obsidian
 
-Open Obsidian → **Open folder as vault** → select the `vault` folder inside the repo (you can rename it).
+Open Obsidian → **Open folder as vault** → select the `vault` folder (you can rename it).
 
-### 3. Enable Community plugins
+### 3. Enable community plugins
 
-Go to **Settings → Community plugins → Enable Community plugins**.
-
-The required plugins are already included in the repo — no need to install them manually.
+Go to **Settings → Community plugins → Turn on community plugins**. The required plugins are already included — no need to install them manually.
 
 ### 4. Enable CSS snippets
 
@@ -87,14 +74,19 @@ Go to **Settings → Appearance → CSS snippets** and enable:
 - `full-width`
 - `media-dashboard`
 
-### 5. Add your OMDb API key
+### 5. Add your TMDB access token
 
-Go to **Settings → Media DB** and add your OMDb API key for movies and series.
-Get a free key at [omdbapi.com](https://www.omdbapi.com/apikey.aspx). Other APIs are optional.
+1. Create a free account at [themoviedb.org](https://www.themoviedb.org/signup) and request an API key under **Settings → API**.
+2. Copy the **API Read Access Token** (the long one, not the short "API Key").
+3. In Obsidian go to **Settings → Media DB → TMDB access token** and add it.
+
+Media DB stores the token in Obsidian's secret storage, not in the vault files, so it never ends up in git.
+
+> Prefer OMDb? It is still available: remove `movie` and `series` from *Settings → Media DB → OMDb API → disabled media types* and add an [OMDb key](https://www.omdbapi.com/apikey.aspx).
 
 ### 6. Start tracking
 
-Use the Media DB plugin — click the ribbon icon or press `Cmd/Ctrl + P` → *Add new Media DB entry* — to search for a title. It will be added to the correct folder automatically with full metadata.
+Click the Media DB ribbon icon or press `Cmd/Ctrl + P` → *Media DB: Add new Media DB entry* and search for a title. It is added to the right folder with full metadata.
 
 ![Add Movie Example](assets/add_movie_example.gif)
 
@@ -102,14 +94,78 @@ Use the Media DB plugin — click the ribbon icon or press `Cmd/Ctrl + P` → *A
 
 ## How Watched Tracking Works
 
-When you open a media entry you will find two key properties in the frontmatter:
+Every media note has two key properties:
 
-- **`watched`** — check this checkbox to mark the item as watched
-- **`personalRating`** — add a rating (e.g. `8.5`) once you've watched it
+- **`watched`** (books: **`read`**) — check it once you're done
+- **`personalRating`** — your rating, e.g. `8.5`
 
-Either action will automatically move the entry from your watchlist into your watched history via Obsidian Bases. No manual sorting needed.
+Either one moves the entry from your watch list into your history — in the Bases lists and on the dashboard alike. No manual sorting needed.
 
-![Add Movie Example](assets/movie_watched_example.gif)
+![Movie Watched Example](assets/movie_watched_example.gif)
+
+---
+
+## Updating
+
+When a new release is out, the dashboard shows a banner with a **Copy update command** button. Close Obsidian and paste the command into a terminal (macOS/Linux, or Git Bash on Windows):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/resMagi/obsidian-media-starter-vault/main/update.sh | bash -s -- "/path/to/your/vault"
+```
+
+What the update does — listed in [`vault/_scripts/starter-manifest.txt`](vault/_scripts/starter-manifest.txt):
+
+- **Replaces** starter files: plugins, CSS snippets and the scripts in `_scripts/`. Your previous copies are saved to `.starter-backup/` inside the vault.
+- **Adds** missing dashboard, templates, lists and settings, but **never overwrites** your versions of them. Files that differ from the release are listed so you can compare (or re-run with `--overwrite-seeds`).
+- **Never touches** your notes in `Media DB/`, or anything in `_scripts/custom/`.
+
+Add `--dry-run` to see what would change first.
+
+---
+
+## Coming from OMDb (vaults before v1.1.0)
+
+Older vaults imported movies and series from OMDb, and had a date-format bug (`04-20-02007`). The migration script fixes both:
+
+```bash
+export TMDB_TOKEN="<your TMDB API Read Access Token>"
+python3 scripts/omdb-to-tmdb.py /path/to/vault           # dry run: shows what would change
+python3 scripts/omdb-to-tmdb.py /path/to/vault --apply
+```
+
+It looks up the TMDB entry for every IMDb id and switches `id`, `dataSource` and `url` over to TMDB, keeping the IMDb id as `imdbId`. Your own properties (watched, rating, review, notes) are not touched. Without a token, only the dates are repaired.
+
+Then update your settings once: **Settings → Media DB → Date format** → `YYYY-MM-DD`, and add your TMDB token as in step 5. If you kept your OMDb key in the plugin settings, Media DB 0.10 offers to move it into Obsidian's secret storage on first start.
+
+---
+
+## Letterboxd Import
+
+Letterboxd has no public API, but you can export your data: **letterboxd.com → Settings → Import & Export → Export your data**.
+
+```bash
+python3 scripts/letterboxd-import.py ~/Downloads/letterboxd-export.zip /path/to/vault           # dry run
+python3 scripts/letterboxd-import.py ~/Downloads/letterboxd-export.zip /path/to/vault --apply
+```
+
+For every film that already has a note, it sets `watched`, `lastWatched` (from your diary) and `personalRating` (stars × 2; existing ratings are kept unless you pass `--overwrite-ratings`). Films without a note — watched or on your Letterboxd watchlist — are listed so you can import them with Media DB and run the script again.
+
+---
+
+## Customizing
+
+- **Dashboard, templates, lists:** edit them freely — updates never overwrite them.
+- **Note header:** every note renders its poster, details and links through `_scripts/media-note.js`, so improvements in updates apply to existing notes too.
+- **Your own links on notes:** create `_scripts/custom/note-links.js`. It receives `{ page, links }` — push `[label, url]` pairs onto `links`:
+
+  ```js
+  // _scripts/custom/note-links.js
+  if (input.page.type === "movie") {
+    input.links.push(["JustWatch", `https://www.justwatch.com/us/search?q=${encodeURIComponent(input.page.title)}`])
+  }
+  ```
+
+  Files in `_scripts/custom/` are yours; updates never touch them.
 
 ---
 
@@ -124,14 +180,16 @@ obsidian-media-starter-vault/   ← repo root
 │   ├── Media DB/
 │   │   ├── movies/             # One note per movie
 │   │   ├── series/             # One note per series
+│   │   ├── seasons/            # One note per season (optional)
 │   │   └── books/              # One note per book
-│   ├── _templates/
-│   │   ├── movie.md
-│   │   ├── series.md
-│   │   └── book.md
+│   ├── _scripts/               # Dashboard + note header scripts, update manifest
+│   │   └── custom/             # Your own extensions (create it when needed)
+│   ├── _templates/             # _movie, _series, _season, _book, _game
 │   ├── lists/                  # Obsidian Bases views
-│   └── dashboard.md            # DataviewJS dashboard
-├── .gitignore
+│   └── dashboard.md            # Dashboard
+├── scripts/                    # OMDb → TMDB migration, Letterboxd import
+├── update.sh                   # Updater (see "Updating")
+├── CHANGELOG.md
 ├── LICENSE
 └── README.md
 ```
@@ -140,14 +198,15 @@ obsidian-media-starter-vault/   ← repo root
 
 ## Example Vault
 
-Want to see what a filled vault looks like? Check out [chronicle](https://github.com/resMagi/chronicle) — my personal media vault built on this starter.
+Want to see what a filled vault looks like? Check out the [example vault](https://github.com/resMagi/obsidian-media-vault) built on this starter.
 
 ---
 
 ## Roadmap
 
-- [ ] Manga support
-- [ ] Games support
+- [ ] Games on the dashboard (templates and import already work)
+- [ ] Manga / comics support
+- [ ] Seasons on the dashboard
 
 ---
 
