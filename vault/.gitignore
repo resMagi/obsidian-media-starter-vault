@@ -16,3 +16,6 @@ Thumbs.db
 
 # Sync conflicts
 *.sync-conflict-*
+
+# Backups written by update.sh
+.starter-backup/

@@ -1,0 +1,46 @@
+# obsidian-media-starter-vault — update manifest
+#
+# Read by update.sh and _scripts/update-check.js. Paths are relative to the
+# vault folder.
+#   managed <path>  replaced on every update (a backup of your copy is kept)
+#   seed <path>     created only if missing; your version is never touched
+#                   unless you run update.sh with --overwrite-seeds
+# Everything not listed here (your notes in Media DB/, _scripts/custom/, …)
+# is never touched by an update.
+
+version 1.1.0
+repo resMagi/obsidian-media-starter-vault
+
+managed _scripts/starter-manifest.txt
+managed _scripts/media-note.js
+managed _scripts/media-dashboard.js
+managed _scripts/update-check.js
+managed .obsidian/snippets/media-dashboard.css
+managed .obsidian/snippets/full-width.css
+managed .obsidian/plugins/dataview/main.js
+managed .obsidian/plugins/dataview/manifest.json
+managed .obsidian/plugins/dataview/styles.css
+managed .obsidian/plugins/templater-obsidian/main.js
+managed .obsidian/plugins/templater-obsidian/manifest.json
+managed .obsidian/plugins/templater-obsidian/styles.css
+managed .obsidian/plugins/obsidian-media-db-plugin/main.js
+managed .obsidian/plugins/obsidian-media-db-plugin/manifest.json
+managed .obsidian/plugins/obsidian-media-db-plugin/styles.css
+managed .obsidian/plugins/obsidian-plugin-toc/main.js
+managed .obsidian/plugins/obsidian-plugin-toc/manifest.json
+
+seed dashboard.md
+seed .obsidian/community-plugins.json
+seed .obsidian/plugins/dataview/data.json
+seed .obsidian/plugins/obsidian-media-db-plugin/data.json
+seed _templates/_movie.md
+seed _templates/_series.md
+seed _templates/_season.md
+seed _templates/_book.md
+seed _templates/_game.md
+seed lists/Movies watch list.base
+seed lists/Movies watched.base
+seed lists/Series watch list.base
+seed lists/Series watched.base
+seed lists/Books read list.base
+seed lists/Books read.base
