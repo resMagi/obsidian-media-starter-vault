@@ -22,7 +22,7 @@ This vault gives you full control over how you track, review and reflect on the 
 
 ## Features
 
-- 📥 **One-click media import** via the Media DB plugin — search for a title and it lands in your vault with metadata, poster and more. Movies and series come from **TMDB** (the database Jellyfin, Letterboxd and many others use), books from Open Library.
+- 📥 **One-click media import** via the Media DB plugin — search for a title and it lands in your vault with metadata, poster and more. Movies and series come from **TMDB** (the database Letterboxd and many other apps use), books from Open Library.
 - 🗂️ **Seasons** — import single seasons of a series as their own notes (TMDB).
 - 📋 **Watch list, read list and history** — displayed via Obsidian Bases
 - ✅ **Automatic watched tracking** — mark an item as watched or give it a personal rating and it moves to your history automatically
