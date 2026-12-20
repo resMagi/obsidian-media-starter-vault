@@ -1,6 +1,3 @@
-properties:
-  note.cover:
-    displayName: cover
 views:
   - type: cards
     name: Watched
@@ -8,17 +5,16 @@ views:
       and:
         - file.folder.startsWith("Media DB/movies")
         - or:
-            - personalRating != 0
             - watched == true
+            - personalRating > 0
     order:
-      - file.name
+      - englishTitle
       - director
-      - actors
       - year
       - genres
       - onlineRating
       - personalRating
-    imageProperty: cover
-    imageAspectRatio: 1.55
+      - lastWatched
     image: note.image
+    imageAspectRatio: 1.55
     cardSize: 250

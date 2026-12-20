@@ -1,25 +1,19 @@
-formulas:
-  Untitled: ""
-properties:
-  note.cover:
-    displayName: cover
-  note.genre:
-    displayName: genres
 views:
   - type: cards
     name: Watchlist
     filters:
       and:
         - file.folder.startsWith("Media DB/series")
-        - personalRating == 0
-        - "!personalRating.isEmpty()"
+        - watched != true
+        - or:
+            - personalRating == 0
+            - personalRating.isEmpty()
     order:
-      - title
-      - director
+      - englishTitle
       - year
       - genres
+      - episodes
       - onlineRating
-    imageProperty: cover
-    imageAspectRatio: 1.55
     image: note.image
+    imageAspectRatio: 1.55
     cardSize: 250

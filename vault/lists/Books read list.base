@@ -1,18 +1,19 @@
 views:
   - type: cards
-    name: Readlist
+    name: Reading list
     filters:
       and:
         - file.folder.startsWith("Media DB/books")
-        - personalRating == 0
         - read != true
+        - or:
+            - personalRating == 0
+            - personalRating.isEmpty()
     order:
-      - file.name
+      - title
       - author
-      - genre
-      - pages
       - year
+      - pages
       - onlineRating
-    cardSize: 220
-    imageAspectRatio: 1.8
     image: note.image
+    imageAspectRatio: 1.8
+    cardSize: 220

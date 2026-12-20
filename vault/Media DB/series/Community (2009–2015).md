@@ -24,85 +24,19 @@ image: https://m.media-amazon.com/images/M/MV5BOGIwYzNmYTktZWExZC00MzAyLTk4NTItO
 released: true
 streamingServices: []
 airing: false
-airedFrom: 09-17-02009
+airedFrom: 2009-09-17
 airedTo: unknown
 watched: true
 lastWatched: ""
 personalRating: 9
 tags: mediaDB/tv/series
 ---
-`$= '![Image|360](' + dv.current().image + ')'`
-
-  
-
-# `$= dv.current().title`
-
-
-**Genres**:
-
 ```dataviewjs
-
-dv.current().genres.length === 0 ? dv.span(' - none') : dv.list(dv.current().genres)
-
+await dv.view("_scripts/media-note")
 ```
 
-  
-
-```dataviewjs
-
-let text = '';
-
-  
-
-if (!dv.current().released) {
-
-text += '**Not released**\n';
-
-if (dv.current().airedFrom) {
-
-text += 'The series will release on ' + dv.current().release_date + '.';
-
-} else {
-
-text += 'The series is not released yet.';
-
-}
-
-} else if (dv.current().airing) {
-
-text += '**Not finished**\n';
-
-text += 'The series is not fully released yet.';
-
-}
-
-  
-
-if (text) {
-
-dv.paragraph(text);
-
-}
-
-```
-
-  
-
-**Type**: `$= dv.current().type`
-
-**Online Rating**: `$= dv.current().onlineRating`
-
-**Episodes**: `$= dv.current().episodes`
-
-**Duration**: `$= dv.current().duration`
-
-**Aired from**: `$= dv.current().airedFrom`
-
-**Aired until**: `$= dv.current().airedTo`
-
-**Studios**: `$= dv.current().studios.join(', ')`
-
----
 ## Review
 
+
 ## Notes
+

@@ -181,3 +181,118 @@
   font-size: 0.74em;
   color: var(--text-muted);
 }
+
+/* ── Wrapper ─────────────────────────────────────────────── */
+.media-wrapper {
+  width: 100%;
+}
+
+/* ── Update banner (dashboard) ───────────────────────────── */
+.media-update-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--interactive-accent);
+  border-radius: 10px;
+  background: var(--background-secondary);
+  font-size: 0.85em;
+}
+
+.media-update-text {
+  font-weight: 600;
+}
+
+.media-update-btn {
+  margin-left: auto;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+
+.media-update-hint {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+/* ── Media note header (_scripts/media-note.js) ──────────── */
+.media-note {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr;
+  grid-template-areas:
+    "poster head"
+    "poster details"
+    "plot plot"
+    "links links";
+  gap: 6px 20px;
+  margin-bottom: 1em;
+}
+
+.media-note-poster {
+  grid-area: poster;
+  width: 100%;
+  border-radius: 8px;
+  align-self: start;
+}
+
+.media-note-head {
+  grid-area: head;
+}
+
+.media-note-title {
+  margin: 0 0 2px;
+}
+
+.media-note-subtitle,
+.media-note-status {
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+.media-note-details {
+  grid-area: details;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  align-content: start;
+  font-size: 0.9em;
+}
+
+.media-note-label {
+  color: var(--text-muted);
+}
+
+.media-note-plot {
+  grid-area: plot;
+}
+
+.media-note-links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.media-note-link {
+  padding: 2px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  font-size: 0.82em;
+  text-decoration: none !important;
+}
+
+.media-note-link:hover {
+  border-color: var(--interactive-accent);
+}
+
+@media (max-width: 600px) {
+  .media-note {
+    grid-template-columns: 1fr;
+    grid-template-areas: "poster" "head" "details" "plot" "links";
+  }
+  .media-note-poster {
+    max-width: 240px;
+  }
+}
