@@ -1,10 +1,7 @@
 {
-  "OMDbKey": "",
-  "MobyGamesKey": "",
-  "GiantBombKey": "",
   "sfwFilter": false,
   "templates": true,
-  "customDateFormat": "MM-DD-YYYYY",
+  "customDateFormat": "YYYY-MM-DD",
   "openNoteInNewTab": true,
   "useDefaultFrontMatter": true,
   "enableTemplaterIntegration": true,
@@ -17,7 +14,7 @@
   "boardgameTemplate": "",
   "bookTemplate": "_templates/_book.md",
   "movieFileNameTemplate": "{{ title }} ({{ year }})",
-  "seriesFileNameTemplate": "{{ title }} ({{ year }})",
+  "seriesFileNameTemplate": "{{ englishTitle }} ({{ year }})",
   "mangaFileNameTemplate": "{{ title }} ({{ year }})",
   "gameFileNameTemplate": "{{ title }} ({{ year }})",
   "wikiFileNameTemplate": "{{ title }}",
@@ -1029,5 +1026,36 @@
         }
       ]
     }
-  ]
+  ],
+  "BoardgameGeekAPI_disabledMediaTypes": [],
+  "ComicVineAPI_disabledMediaTypes": [],
+  "IGDBAPI_disabledMediaTypes": [],
+  "RAWGAPI_disabledMediaTypes": [],
+  "MALAPI_disabledMediaTypes": [],
+  "MALAPIManga_disabledMediaTypes": [],
+  "MusicBrainzAPI_disabledMediaTypes": [],
+  "OpenLibraryAPI_disabledMediaTypes": [],
+  "SteamAPI_disabledMediaTypes": [],
+  "TMDBMovieAPI_disabledMediaTypes": [],
+  "TMDBSeasonAPI_disabledMediaTypes": [],
+  "TMDBSeriesAPI_disabledMediaTypes": [],
+  "VNDBAPI_disabledMediaTypes": [],
+  "WikipediaAPI_disabledMediaTypes": [],
+  "OMDbKeyId": "",
+  "TMDBKeyId": "",
+  "IGDBClientId": "",
+  "IGDBClientSecret": "",
+  "RAWGAPIKeyId": "",
+  "ComicVineKeyId": "",
+  "BoardgameGeekKeyId": "",
+  "imageDownload": false,
+  "imageFolder": "Media DB/images",
+  "seasonTemplate": "_templates/_season.md",
+  "seasonFileNameTemplate": "{{ title }} ({{ year }})",
+  "seasonFolder": "Media DB/seasons",
+  "OMDbAPI_disabledMediaTypes": [
+    "movie",
+    "series"
+  ],
+  "seasonPropertyConversionRules": ""
 }
